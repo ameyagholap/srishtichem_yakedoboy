@@ -159,6 +159,28 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 <p>In a 28&nbsp;°C room, I expect the bare pipe to reach 50&nbsp;°C in roughly an hour and the wrapped one in roughly six. If the painted pipe finishes just behind the bare one, you have your answer. If it takes several hours, I am wrong and the paint is exceptional.</p>
 <p>Do not judge by an infrared thermometer. Shiny zinc gives falsely low readings.</p>
 </div></div>
+<h3 id="experiment" style="margin-top:24px">A scientific test: is the surface hot but the heat flow very low?</h3>
+<div class="two"><div>
+<p>This claim can be tested, because the two halves pull against each other. In steady state, all the heat that crosses the paint must leave from its outer surface. A painted surface that stays hot in cooler air is therefore still losing heat. If conduction through the film were really very low, the surface would run cool, as it does on glasswool. So measure the <b>power</b> needed to keep the pipe hot, not just its surface temperature.</p>
+<ol><li>Cut three identical 1&nbsp;m lengths of aged 2-inch GI: one bare, one with three coats, one in 25&nbsp;mm glasswool. Measure the dry paint thickness with a coating gauge.</li>
+<li>Fit each with the same electric immersion heater, fill with water, and insulate both end caps heavily and equally.</li>
+<li>Tape fine thermocouples to the metal (under the covering) and to the outer surface, at the top, side and bottom.</li>
+<li>Hold the metal at 70&nbsp;°C in a draught-free room. Wait until readings are steady for an hour, then log energy use for at least three hours.</li>
+<li>Repeat three times, swapping heaters and positions. Subtract the end-cap loss, found by testing a second, longer pipe.</li></ol>
+</div><div>
+<p><b>How to read it.</b> With 28&nbsp;°C air, I predict these results for each metre of pipe:</p>
+<table><thead><tr><th>Pipe<th>Power<th>Surface</thead><tbody>
+<tr><td>Bare<td>100 W<td>70 °C
+<tr><td>Paint, realistic (0.07 W/m·K)<td>95 W<td>67 °C
+<tr><td>Paint, if the claim were true (0.001 W/m·K)<td>17 W<td>37 °C
+<tr><td>Glasswool<td>15 W<td>33 °C
+</tbody></table>
+<p style="margin-top:1em">The paint's conductivity then follows from the measured power P and pipe length L:</p>
+<div class="eq">k = P × ln(r₂ ÷ r₁) ÷ [2πL (T<sub>metal</sub> − T<sub>surface</sub>)]</div>
+<p>On so thin a film the temperature drop is only about 3&nbsp;°C, so a 1&nbsp;°C error shifts k by about a third. Trust the power comparison first. For a firm value of k, have a lab test a cast slab at least 5&nbsp;mm thick to ASTM C518 or C177.</p>
+<p><b>Why the claim feels true.</b> A light film passes heat to a finger slowly for the first moment, so a hot painted surface can feel less hot than bare metal. That is a real effect on touch, but it is not a saving in heat.</p>
+<p class="sm">Safety: leave the pipe vented so pressure cannot build. Earth the pipe, use a residual-current breaker, and have an electrician check the heater wiring.</p>
+</div></div>
 <h3 style="margin-top:24px">Ask the supplier before ordering</h3>
 <ul><li>What is the conductivity, from an accredited lab, and at what sample thickness? ASTM C177 or C518 are suitable tests.</li>
 <li>Is there a heat-loss test on a real pipe, such as ASTM C335 or ISO 8497, at your thickness and temperature?</li>
