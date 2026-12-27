@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Insulating paint on hot pipes</title>
+<meta name="claude:search" content="An illustrated engineering explainer on whether thin-film ceramic insulation paint (Yakedoboy) can replace glasswool on hot galvanised iron boiler lines. Goes from heat basics to thermal resistance physics, with a live pipe heat-loss calculator, test evidence, leak-finding trade-offs and supplier questions. Red-oxide header with three pipe cross-sections drawn to scale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191210);--ink:light-dark(#211614,#f5ece8);--mut:light-dark(#675550,#c0aea8);--red:light-dark(#8c2a1b,#74210f);--hot:light-dark(#d03a1c,#ff7a55);--wool:#f3c63a;--line:light-dark(#d9cdc9,#46342f);--soft:light-dark(#f4eeec,#261b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1140px;margin:auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}li{margin-bottom:.5em;max-width:68ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 52px}
+.alt{background:var(--soft)}.sm{font-size:14px;color:var(--mut)}
+.eq{font-size:19px;font-weight:600;padding:12px 0;border-block:1px solid var(--line);margin:0 0 1em}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;margin-bottom:10px}
+.bar i{display:flex;height:24px}.bar u{height:100%;display:block}.bar b{text-align:right}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+:focus-visible{outline:3px solid var(--wool);outline-offset:2px}
+@media(max-width:600px){body{font-size:16px}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em;gap:8px;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--red);color:#fff}.hero p{font-size:18px}
+.pipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;text-align:center}
+.pipes svg{width:100%;max-width:300px;display:block;margin:auto}.pipes strong{display:block;font:700 clamp(24px,4vw,44px)/1.1 "Barlow Condensed",sans-serif}
+.pipes span{display:block;font-size:15px;line-height:1.35}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px 20px}
+.ctl label{font-size:15px;font-weight:600;display:block}.ctl select,.ctl input{display:block;width:100%;height:46px;margin-top:4px;font:16px Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:4px;padding:0 10px}
+.ctl input[type=range]{padding:0;border:0;background:none;accent-color:var(--hot)}
+#say{font-size:19px;margin-top:22px}
+</style>
+<header class="band hero"><div class="in">
+<h1>The paint makes leaks easy to find, but it saves little heat</h1>
+<p>Yakedoboy slows heat the same way glasswool does, by trapping gas. But it is applied about 0.4&nbsp;mm thick, and glasswool is 25&nbsp;mm or more. On a typical weathered 2-inch GI line at 70&nbsp;°C, I calculate that three coats cut heat loss by about 6%, or about 20% on an optimistic assumption. Glasswool cuts it by about 85%.</p>
+<div class="pipes" id="pipes"></div>
+<p class="sm" style="color:#fff;margin:14px 0 0">Cross-sections are to scale, with the paint line thickened so you can see it. Arrow length shows heat lost. The drawing follows the calculator below.</p>
+</div></header>
+
+<section class="band alt" id="calculator"><div class="in">
+<h2>Try your own line</h2>
+<div class="ctl">
+<label>Pipe size (nominal)<select id="d"><option value="21.3">½ inch<option value="33.7">1 inch<option value="60.3" selected>2 inch<option value="88.9">3 inch<option value="114.3">4 inch</select></label>
+<label>Water or steam: <span id="twv"></span> °C<input id="tw" type="range" min="40" max="150" value="70"></label>
+<label>Surrounding air: <span id="tav"></span> °C<input id="ta" type="range" min="10" max="45" value="28"></label>
+<label>Bare pipe surface today<select id="e"><option value=".88" selected>Dull, weathered GI<option value=".28">New, shiny GI</select></label>
+<label>Paint coats (0.125 mm each)<select id="n"><option>2<option selected>3<option>4<option>5</select></label>
+<label>Paint conductivity, W/m·K<select id="k"><option value=".15">0.15 (cautious)<option value=".07" selected>0.07 (good lab value)<option value=".02">0.02 (optimistic)<option value=".001">0.001 (marketing claim)</select></label>
+<label>Glasswool thickness<select id="w"><option value="13">13 mm<option value="25" selected>25 mm<option value="50">50 mm</select></label>
+<label>Length of line, m<input id="len" type="number" min="1" value="50"></label>
+<label>Hot hours per day<input id="hr" type="number" min="1" max="24" value="24"></label>
+<label>Cost of heat, ₹ per kWh<input id="rs" type="number" min="0" step=".5" value="8"></label>
+</div>
+<p id="say" aria-live="polite"></p>
+<p class="sm">Pipe length, hours and ₹8 per kWh are placeholders, so replace them with yours. For the cost of heat, divide your fuel price per kWh by boiler efficiency. The model assumes still air and dry, well-fitted glasswool at 0.04&nbsp;W/m·K. Wind raises bare and painted losses far more than insulated ones.</p>
+</div></section>
+
+<section class="band" id="basics"><div class="in">
+<h2>Start here: how a hot pipe loses heat</h2>
+<div class="two">
+<div><h3>Heat only runs downhill</h3><p>Water at 70&nbsp;°C sits inside a room at 28&nbsp;°C. Heat flows outward for as long as that difference exists. No coating stops it. Insulation only slows it.</p></div>
+<div><h3>It leaves in three ways</h3><p><b>Conduction</b> carries heat through the pipe wall and any covering. <b>Convection</b> is the warm air rising off the surface. <b>Radiation</b> is invisible infrared light leaving the surface. On a hot indoor pipe, convection and radiation are similar in size.</p></div>
+<div><h3>Trapped gas is the insulator</h3><p>Glass is a fair conductor and still air is a very poor one. Glasswool is mostly air, held still by fibres. The paint uses the same idea with tiny hollow ceramic balls.</p></div>
+<div><h3>Thickness matters as much as material</h3><p>A blanket works because it is thick. A sheet of paper made from the same wool would not keep you warm. Resistance to heat is thickness divided by conductivity, so you need both a good material and enough of it.</p></div>
+</div></div></section>
+
+<section class="band alt" id="paint"><div class="in">
+<h2>What is inside the paint and what it does</h2>
+<div class="two"><div>
+<p>The datasheet describes a water-based acrylic silicone carrying ceramic microspheres. The maker's Japanese trade listing says the spheres are hollow, 10 to 40 microns across, and more than 60% of the mix.</p>
+<p>As the water dries off, the spheres pack together in the resin. Heat crossing the film must either pass through gas inside the spheres or detour through the thin resin paths between them. That lowers the film's conductivity below that of ordinary paint.</p>
+<p>The datasheet's own numbers support this. A 16-litre can weighs 11.68&nbsp;kg, so the wet paint is only 0.73&nbsp;kg per litre. It is lighter than water, so it must contain a lot of gas.</p>
+</div><div>
+<svg viewBox="0 0 440 270" role="img" aria-label="Magnified paint film: hollow spheres in resin on a steel wall, with heat detouring through the resin" style="width:100%" font-family="Barlow,Arial,sans-serif" font-size="15"><rect y="205" width="440" height="65" fill="#83898c"/><text x="14" y="243" fill="#111">GI pipe wall (hot)</text><rect y="62" width="440" height="143" fill="#e9dfd6"/><g id="sph"></g><path d="M38 205C38 170 62 168 62 134S38 100 38 58M218 205C218 170 242 168 242 134S218 100 218 58M398 205C398 170 422 168 422 134S398 100 398 58" fill="none" stroke="#d03a1c" stroke-width="5"/><g fill="#d03a1c"><path d="M28 60h20l-10-18zM208 60h20l-10-18zM388 60h20l-10-18z"/></g><text x="62" y="30" fill="currentColor">Air. Heat squeezes between the hollow spheres.</text></svg>
+<p class="sm">Schematic, not to scale. Red shows the easier path through the resin.</p>
+</div></div>
+<h3 style="margin-top:24px">What it does not do</h3>
+<ul><li><b>It does not reflect heat back into the pipe.</b> The heat reaches the paint by conduction, through direct contact. There is no light beam to reflect. White paint helps on a sunlit roof, which is a different problem.</li>
+<li><b>It does not radiate less.</b> At 70&nbsp;°C a pipe radiates infrared at around 8 microns. At that wavelength white and black paints both emit about 90% of the maximum, whatever their colour.</li>
+<li><b>It can make shiny new GI lose more heat.</b> Bright zinc emits only about 23–28%. Painting it raises that to about 90%, which outweighs the film's small resistance. With 0.07&nbsp;W/m·K paint, the calculator shows a loss about 48% higher. Dull, aged GI already emits strongly, so this penalty disappears.</li></ul>
+</div></section>
+
+<section class="band" id="physics"><div class="in">
+<h2>The physics: resistances in a queue</h2>
+<div class="two"><div>
+<p>In steady state, heat crosses each layer in turn. The layers add up like electrical resistors in series.</p>
+<div class="eq">q = (T<sub>water</sub> − T<sub>air</sub>) ÷ (R<sub>water</sub> + R<sub>steel</sub> + R<sub>cover</sub> + R<sub>surface</sub>)</div>
+<p>Here q is watts lost per metre of pipe. For a round layer of conductivity k, growing the radius from r₁ to r₂:</p>
+<div class="eq">R<sub>cover</sub> = ln(r₂ ÷ r₁) ÷ (2πk)</div>
+<p>The outer surface resistance combines convection and radiation:</p>
+<div class="eq">R<sub>surface</sub> = 1 ÷ [2πr₂ (h<sub>conv</sub> + h<sub>rad</sub>)]</div>
+<div class="eq">h<sub>rad</sub> = εσ(T<sub>s</sub>² + T<sub>a</sub>²)(T<sub>s</sub> + T<sub>a</sub>)</div>
+<p>Temperatures in the last formula are in kelvin. The calculator finds h<sub>conv</sub> from the Churchill–Chu correlation for horizontal cylinders, then solves for the surface temperature where heat in equals heat out.</p>
+</div><div>
+<h3>Resistance per metre, in K·m/W</h3>
+<div id="res"></div>
+<p class="sm">2-inch weathered GI, 70&nbsp;°C water, 28&nbsp;°C air, 3 coats at 0.07&nbsp;W/m·K, 25&nbsp;mm glasswool. The water film (0.006) and steel wall (0.0004) are too small to draw.</p>
+<p>The air around the bare pipe already gives 0.42. Paint adds 0.03. Glasswool adds 2.40, about 85 times as much as the paint. That ratio is the main result on this page.</p>
+</div></div>
+
+<h3 style="margin-top:28px">Could a better microsphere rescue it?</h3>
+<div class="two"><div>
+<p>Maxwell's mixture formula estimates the conductivity of a resin (about 0.2) filled with spheres. With 60% spheres by volume, it gives about 0.11. If every sphere held a <b>perfect vacuum</b>, it would still give about 0.06, because heat keeps flowing through the resin.</p>
+<p>To match 25&nbsp;mm of glasswool with three coats on this pipe, the film would need about 0.0009&nbsp;W/m·K. That is roughly 30 times better than still air. At a realistic 0.07, the paint would need to be about 60&nbsp;mm thick.</p></div><div>
+<p>Vacuum panels and aerogels do beat still air, by using vacuum or pores smaller than about 0.1 micron. Air molecules travel about 0.07 micron between collisions. Inside a 10–40 micron sphere they collide with each other normally, so gas at ordinary pressure conducts as usual.</p>
+<p>The critical-radius effect, where a thin cover adds more surface than resistance, is not the issue here. That radius is k ÷ h, about 6&nbsp;mm for this paint, and even a ½-inch pipe is larger.</p></div></div>
+
+<h3 style="margin-top:28px">The thermodynamics</h3>
+<div class="two"><p><b>First law.</b> Energy is conserved, so every watt lost is a watt the boiler must replace. A 50&nbsp;m weathered line losing 100&nbsp;W per metre needs 5&nbsp;kW continuously. With water moving at 0.5&nbsp;m/s, that cools it by only about 1&nbsp;°C, so a hot tap at the far end tells you little about the loss.</p>
+<p><b>Second law.</b> Heat at 70&nbsp;°C can do useful work and heat at 28&nbsp;°C cannot. Letting it leak generates entropy, S = Q(1/T<sub>air</sub> − 1/T<sub>water</sub>). Of each 100&nbsp;W lost, about 12&nbsp;W was theoretically available as work. Insulation cannot reverse this. It only slows the rate.</p></div>
+
+<h3 style="margin-top:28px">Why a hand-touch demonstration is convincing</h3>
+<p>Touch bare steel at 70&nbsp;°C and your skin surface jumps to about 67&nbsp;°C, because steel feeds heat quickly. Touch the paint and it starts near 39&nbsp;°C, because the light film delivers heat slowly. That can reduce the harm from a brief, accidental touch. But the film is so thin that the pipe's heat catches up within about a second. The painted surface itself is still about 67&nbsp;°C, and the energy loss has barely changed. Do not treat the paint as a guarantee against burns.</p>
+</div></section>
+
+<style>.dot{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 6em;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.dot i{position:relative;height:16px}.dot u{position:absolute;height:16px;min-width:16px;border-radius:8px;transform:translateX(-8px)}.dot b{text-align:right}@media(max-width:600px){.dot{grid-template-columns:minmax(0,1fr) 5.5em;font-size:15px}.dot i{grid-column:1/-1;grid-row:2;margin-inline:8px}}</style>
+<section class="band alt" id="evidence"><div class="in">
+<h2>What tests of similar paints show</h2>
+<p>I found no published conductivity figure for Yakedoboy. The datasheet lists adhesion, impact and salt-spray results, but no thermal test at all. The evidence below is for comparable products.</p>
+<h3>Heat loss cut, measured on a hot steel pipe</h3>
+<div id="tests"></div>
+<p class="sm">Calculated from the lab heat-flow figures at a 100&nbsp;°F (56&nbsp;°C) difference, in a <a href="https://insulationinstitute.org/wp-content/uploads/2016/01/CI224.pdf">NAIMA fact sheet</a>. NAIMA represents glasswool and mineral wool makers, so it has an interest in the result. The two coatings are unnamed. Three coats of Yakedoboy are only 0.30–0.45&nbsp;mm, thinner than anything tested here.</p>
+<p>Some of these results are better than my central estimate. Working backwards, three of the four coated samples behaved as if their conductivity were 0.02–0.03&nbsp;W/m·K, and one as if it were about 0.15. That is why the calculator includes 0.02 and why I give a range.</p>
+<h3 style="margin-top:28px">Conductivity: reported values disagree widely</h3>
+<div id="ks"></div>
+<p class="sm">W/m·K on a logarithmic scale. Lower, further left, is better. Sources: <a href="https://www.academia.edu/104943091/Series_of_Experiments_with_Thermal_Insulation_Coatings_Consisted_of_Vacuum_Hollow_Nano_Ceramic_Microspheres">microsphere coating experiments</a>, <a href="https://www.researchgate.net/publication/385104263_Determination_of_Thermal_Conductivity_of_Nano-ceramic_Thermal_Insulation_Coating_on_the_Surface_of_a_Heat_Pipe">coated pipe study</a>, <a href="https://doi.org/10.3390/en15176286">200-micron film study</a>. Air and glasswool are standard reference values.</p>
+<p>The very low values were inferred indirectly from thin films, where small temperature errors become huge conductivity errors. The value measured directly, on a 20&nbsp;mm thick sample, was 0.069. I give that one the most weight. If a supplier can prove 0.001 in an accredited test, my conclusion would change.</p>
+</div></section>
+
+<section class="band" id="leaks"><div class="in">
+<h2>You are right about leaks, and it matters</h2>
+<div class="two"><p>Glasswool hides drips, and water can travel along the pipe and appear far from the fault. Wet wool also insulates poorly and holds moisture against the metal. This corrosion under insulation is a well-known industrial problem. A painted pipe shows a drip, stain or blister where it happens.</p>
+<p>But paint only protects the outside. Hot-water GI often fails from the inside, especially with softened water. Above about 65&nbsp;°C, some water chemistries stop zinc from protecting the steel. If your lines leak repeatedly, check the water and remaining wall thickness before paying for any covering.</p></div>
+<table class="stack" style="margin-top:12px"><thead><tr><th>Option<th>Heat saved<th>Finding a leak<th>Repair<th>Main weakness</thead><tbody>
+<tr><td><b>Paint only</b><td>About 1–20%<td>Easy, visible at the spot<td>Clean, fix, repaint<td>Most heat still lost
+<tr><td><b>Wrapped glasswool</b><td>About 85%<td>Hard<td>Cut open, usually re-lag<td>Hides leaks, fails when wet
+<tr><td><b>Removable sections</b><td>About 80–85%<td>Moderate, unclip to look<td>Unclip, fix, refit<td>Higher first cost, needs tight joints
+<tr><td><b>Paint plus removable sections</b><td>About 80–85%<td>Moderate, easy at open joints<td>Unclip, fix, refit<td>Highest first cost
+</tbody></table>
+<p class="sm" style="margin-top:12px">Heat figures are for the 2-inch, 70&nbsp;°C weathered line with 25&nbsp;mm insulation. Removable sections are my estimate, allowing for joints and exposed fittings.</p>
+</div></section>
+
+<section class="band alt" id="plan"><div class="in">
+<h2>What I would do</h2>
+<div class="two"><div>
+<p>Do not choose between seeing leaks and saving heat. Split the job:</p>
+<ul><li><b>Straight runs:</b> clip-on preformed pipe sections with a removable metal or fabric jacket. Seal the jacket against rain.</li>
+<li><b>Under them:</b> a coating rated for hot, wet service, to limit corrosion. Yakedoboy may suit, but its water test was at 50&nbsp;°C, so ask first.</li>
+<li><b>Joints, valves and flanges:</b> this is where paint alone fits best. They leak most often and are awkward to wrap. Use removable jackets on the large ones.</li>
+<li><b>Low points:</b> small drain holes in the jacket, so a leak shows close to its source.</li></ul>
+<p>Paint alone makes sense if there is no room for insulation, if the line is hot only briefly each day, or if you value access over fuel and accept the loss.</p>
+</div><div>
+<h3>Test it for the price of a few pipes</h3>
+<p>Take three identical 1&nbsp;m lengths of aged 2-inch GI. Leave one bare, paint one with three coats, and wrap one in 25&nbsp;mm glasswool. Insulate all the end caps equally. Fill with 70&nbsp;°C water, leave a safe vent, and log the water temperature.</p>
+<p>In a 28&nbsp;°C room, I expect the bare pipe to reach 50&nbsp;°C in roughly an hour and the wrapped one in roughly six. If the painted pipe finishes just behind the bare one, you have your answer. If it takes several hours, I am wrong and the paint is exceptional.</p>
+<p>Do not judge by an infrared thermometer. Shiny zinc gives falsely low readings.</p>
+</div></div>
+<h3 style="margin-top:24px">Ask the supplier before ordering</h3>
+<ul><li>What is the conductivity, from an accredited lab, and at what sample thickness? ASTM C177 or C518 are suitable tests.</li>
+<li>Is there a heat-loss test on a real pipe, such as ASTM C335 or ISO 8497, at your thickness and temperature?</li>
+<li>Will the film survive continuous hot and wet conditions on GI, not just 14 days at 50&nbsp;°C?</li>
+<li>Will they put a minimum heat saving in writing? The datasheet disclaims any guarantee of results.</li></ul>
+<h3 style="margin-top:24px">If you do paint: limits from the datasheet</h3>
+<ul><li>Maximum 150&nbsp;°C. For saturated steam, that is about 3.7&nbsp;bar gauge.</li>
+<li>Shut the line down and paint at room temperature. Remove rust, oil and dirt first.</li>
+<li>Apply 150–200&nbsp;g/m² per coat, 2–3 hours apart, then cure for 24 hours. Up to 4–5 coats are allowed.</li>
+<li>Paint only above 10&nbsp;°C and below 75% humidity, so avoid the monsoon.</li>
+<li>One can covers 20–30&nbsp;m². That is about 105–160&nbsp;m of 2-inch pipe, before waste.</li></ul>
+</div></section>
+
+<footer class="band"><div class="in"><h3>Sources and limits</h3>
+<p class="sm">Product facts: Yakedoboy datasheet (Ozonesave, distributed by Srishti Speciality Chemicals) and the <a href="https://www.ipros.com/company/detail/2042023/category/">maker's trade listing</a>. Surface emissivity: <a href="https://www.engineeringtoolbox.com/emissivity-coefficients-d_447.html">Engineering Toolbox</a>. Hot-water GI: <a href="https://www.hdgasa.org.za/wp-content/uploads/2015/12/HDGA-Info-Sheet-No6-Corrosion-Control-of-HDG-Steel-Water.pdf">HDGA information sheet</a>, <a href="https://galvanizeit.org/knowledgebase/article/polarity-reversal">American Galvanizers Association</a> and <a href="https://www.acuren.com/wp-content/uploads/2023/08/Corrosion-of-Galvanized-Piping-in-Domestic-Water-Systems.pdf">Acuren</a>. Corrosion under insulation: <a href="https://industrial.sherwin-williams.com/emeai/gb/en/protective-marine/media-center/articles/corrosion-under-insulation.html">Sherwin-Williams</a>.</p>
+<p class="sm">Heat-loss figures are my calculations, not measurements of your lines or of this product. Have a boiler or insulation contractor confirm the design, especially for steam.</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),S=5.670374e-8,P=Math.PI;
+const hc=(D,s,a)=>{const m=(s+a)/2,k=.0241+7.6e-5*m,v=1.33e-5+9.2e-8*m,Pr=.71,Ra=9.81/(m+273.15)*Math.max(s-a,.01)*D**3/(v*v)*Pr;return k/D*(.6+.387*Ra**(1/6)/(1+(.559/Pr)**(9/16))**(8/27))**2};
+const loss=(D,w,a,t,k,e)=>{const o=D+2*t,f=s=>P*o*(hc(o,s,a)*(s-a)+e*S*((s+273.15)**4-(a+273.15)**4));if(!t)return[f(w),w];const R=Math.log(o/D)/(2*P*k);let l=a,h=w,s;for(let i=0;i<50;i++){s=(l+h)/2;(w-s)/R>f(s)?l=s:h=s}return[f(s),s]};
+const pos=(i,lo,hi,df)=>{const v=$(i).value===''?NaN:+$(i).value;return isNaN(v)?df:Math.min(hi,Math.max(lo,v))};
+const pct=(x,b)=>{const p=Math.round(100*(1-x/b));return p>0?p+'% less':p<0?-p+'% more':'no change'};
+function draw(){
+const D=+$('d').value,w=+$('tw').value,a=+$('ta').value,t=$('n').value*.125,W=+$('w').value;$('twv').textContent=w;$('tav').textContent=a;
+const c=[['Bare GI',0,loss(D/1e3,w,a,0,1,+$('e').value)],['Painted, '+$('n').value+' coats',t,loss(D/1e3,w,a,t/1e3,+$('k').value,.9)],['Glasswool, '+W+' mm',W,loss(D/1e3,w,a,W/1e3,.04,.9)]];
+const b=c[0][2][0],mx=Math.max(...c.map(x=>x[2][0])),sc=62/(D/2+W);
+$('pipes').innerHTML=c.map(([n,th,[q,s]],i)=>{const r=D/2*sc,o=r+(i==1?Math.max(th*sc,2.5):th*sc),L=34*q/mx;let g='';
+for(let j=0;j<12;j++)g+=`<g transform="rotate(${j*30} 105 105)"><path d="M105 ${105-o-3}v${-L}" stroke="#ffb59f" stroke-width="4"/><path d="M99 ${105-o-3-L}h12l-6 -8z" fill="#ffb59f"/></g>`;
+return `<div><svg viewBox="0 0 210 210" aria-hidden="true">${g}<circle cx="105" cy="105" r="${o}" fill="${['#a9b0b3','#fff','#f3c63a'][i]}"/><circle cx="105" cy="105" r="${r}" fill="#a9b0b3"/><circle cx="105" cy="105" r="${r*.87}" fill="#ff5a2e"/></svg><strong>${Math.round(q)} W/m</strong><span>${n}<br>${i?pct(q,b)+'<br>':''}surface ${Math.round(s)} °C</span></div>`}).join('');
+const f=pos('len',0,1e5,50)*pos('hr',0,24,24)*365/1e3*pos('rs',0,1e4,8),m=x=>'₹'+(Math.round(Math.abs(x)*f/100)*100).toLocaleString('en-IN'),dp=b-c[1][2][0];
+$('say').innerHTML=`Bare, this line wastes about <b>${m(b)}</b> of heat a year. Paint ${dp>=0?'saves':'adds'} about <b>${m(dp)}</b>. Glasswool saves about <b>${m(b-c[2][2][0])}</b>.`}
+for(const e of document.querySelectorAll('.ctl select,.ctl input'))e.addEventListener('input',draw);draw();
+let g='';for(let y=0;y<3;y++)for(let x=0;x<8;x++){const X=8+x*60+(y%2?-30:0);if(X<-10)continue;g+=`<circle cx="${X}" cy="${182-y*48}" r="${20-(x*y%3)*2}" fill="#fff" stroke="#a08c80" stroke-width="3"/>`}$('sph').innerHTML=g;
+$('res').innerHTML=[['Bare',0,.42],['Paint',.028,.415],['Glasswool',2.4,.33]].map(([n,c,s])=>`<div class="bar"><span>${n}</span><i><u style="width:${s/.0274}%;background:#8b9296"></u><u style="width:${c/.0274}%;background:var(--${n=='Paint'?'hot':'wool'})"></u></i><b>${(c+s).toFixed(2)}</b></div>`).join('')+'<p class="sm">Grey: surrounding air. Colour: the covering itself.</p>';
+$('tests').innerHTML=[['Coating B, 0.60 mm',27],['Coating A, 1.35 mm',12],['Coating B, 1.51 mm',54],['Coating A, 2.87 mm',61],['Mineral fibre, 12.7 mm',81]].map(([n,v],i)=>`<div class="bar"><span>${n}</span><i><u style="width:${v}%;background:var(--${i>3?'wool':'hot'})"></u></i><b>${v}%</b></div>`).join('');
+const x=k=>(Math.log10(k)+3.4)/2.9*100;
+$('ks').innerHTML=[['Needed to match 25 mm glasswool',.0009,.0009,'n'],['200-micron film, inferred',.0008,.0008],['Marketing claims',.001,.003],['Coated pipe, 3.5 mm, inferred',.0145,.0145],['Still air',.026,.026,'g'],['Glasswool',.035,.045,'w'],['Coating, 20 mm sample, direct',.069,.069],['Coating, Russian standard test',.10,.18],['Coating with cracked spheres',.18,.22]].map(([n,a,b,c])=>`<div class="dot"><span>${n}</span><i><u style="left:${x(a)}%;width:calc(${x(b)-x(a)}% + 16px);background:${c=='n'?'var(--ink)':c=='g'?'#8b9296':c=='w'?'var(--wool)':'var(--hot)'}"></u></i><b>${a==b?a:a+'–'+b}</b></div>`).join('');
+for(const r of document.querySelectorAll('.stack tbody tr'))[...r.cells].forEach((c,i)=>c.dataset.l=['Option','Heat saved','Finding a leak','Repair','Weakness'][i]);
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
